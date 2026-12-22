@@ -2,11 +2,11 @@
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], nb = ' ', zl = n => n + nb + 'zł', spokojnie = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // ---------- oferta: tu zmienia się bukiety, ceny i sezony ----------
   const B = {
-    slonce:  { n: 'Słońce', c: 179, tlo: '#1a35d6', t: '#fff', img: 'b-slonce', w: 1302, alt: 'Bukiet z żółtych lilii, piwonii i hiperikum', o: ['urodziny', 'podziekowanie', 'dom'], d: 'Żółte lilie, czerwone jagody i nawłoć. Najweselszy bukiet, jaki mamy.' },
-    wstazka: { n: 'Wstążka', c: 129, tlo: '#d42412', t: '#fff', img: 'b-wstazka', w: 736, alt: 'Różowe i kremowe eustomy z różową wstążką', o: ['milosc', 'podziekowanie', 'urodziny'], d: 'Różowe i kremowe eustomy, związane wstążką. Stoją w wazonie nawet dwa tygodnie.' },
-    obraz:   { n: 'Obraz', c: 289, tlo: '#ffb21a', t: '#3a1200', img: 'b-obraz', w: 1211, alt: 'Wielobarwny bukiet z hortensją, strelicją i różami w białym dzbanie', o: ['urodziny', 'dom'], d: 'Hortensja, strelicja, róże i orchidea. Wygląda jak martwa natura, tylko żywa. Z dzbanem.' },
-    list:    { n: 'List', c: 219, tlo: '#ff7a3d', t: '#3a0d00', img: 'b-listy', w: 1176, alt: 'Kremowe róże, fioletowa driakiew i bordowy goździk', o: ['milosc', 'podziekowanie'], d: 'Kremowe róże, driakiew i jeden bordowy goździk. Na słowa, których nie chce się mówić przez telefon.' },
-    piwonie: { n: 'Piwonie', c: 189, tlo: '#0b5a3c', t: '#fff', img: 'piwonia', w: 1900, h: 1559, alt: 'Różowa piwonia z bliska', o: ['milosc', 'dom'], d: 'Piętnaście różowych piwonii i nic więcej. Kupujesz pąki, a po dwóch dniach masz to.', s: [5, 6] },
+    slonce:  { n: 'Słońce', c: 179, a: '#a9cdfb', b: '#ffeab0', t: '#143a7c', img: 'b-slonce', w: 1302, alt: 'Bukiet z żółtych lilii, piwonii i hiperikum', o: ['urodziny', 'podziekowanie', 'dom'], d: 'Żółte lilie, czerwone jagody i nawłoć. Najweselszy bukiet, jaki mamy.' },
+    wstazka: { n: 'Wstążka', c: 129, a: '#ffb9c4', b: '#ffe9dc', t: '#7a1432', img: 'b-wstazka', w: 736, alt: 'Różowe i kremowe eustomy z różową wstążką', o: ['milosc', 'podziekowanie', 'urodziny'], d: 'Różowe i kremowe eustomy, związane wstążką. Stoją w wazonie nawet dwa tygodnie.' },
+    obraz:   { n: 'Obraz', c: 289, a: '#ffd66e', b: '#ffd9c4', t: '#5c2a00', img: 'b-obraz', w: 1211, alt: 'Wielobarwny bukiet z hortensją, strelicją i różami w białym dzbanie', o: ['urodziny', 'dom'], d: 'Hortensja, strelicja, róże i orchidea. Wygląda jak martwa natura, tylko żywa. Z dzbanem.' },
+    list:    { n: 'List', c: 219, a: '#ffc49c', b: '#e4dcff', t: '#6b2a10', img: 'b-listy', w: 1176, alt: 'Kremowe róże, fioletowa driakiew i bordowy goździk', o: ['milosc', 'podziekowanie'], d: 'Kremowe róże, driakiew i jeden bordowy goździk. Na słowa, których nie chce się mówić przez telefon.' },
+    piwonie: { n: 'Piwonie', c: 189, a: '#a8dcc0', b: '#ffdfe6', t: '#0d4632', img: 'k-piwonia', w: 1700, h: 1395, alt: 'Różowa piwonia z bliska', o: ['milosc', 'dom'], d: 'Piętnaście różowych piwonii i nic więcej. Kupujesz pąki, a po dwóch dniach masz to.', s: [5, 6] },
     maki:    { n: 'Maki', c: 149, img: 'mak-caly', w: 1900, s: [6, 7], tylko: 1 },
     anemony: { n: 'Anemony', c: 169, img: 'b-wstazka', w: 736, s: [11, 12, 1, 2], tylko: 1 },
   };
@@ -16,19 +16,10 @@
   const S = [['tulipan', 'Tulipany', 'Anemony', 'Hiacynty', 'Amarylisy'], ['tulipan', 'Tulipany', 'Jaskry', 'Anemony', 'Mimoza'], ['tulipan', 'Tulipany', 'Narcyzy', 'Jaskry', 'Hiacynty'], ['tulipan', 'Tulipany', 'Szafirki', 'Jaskry', 'Narcyzy'], ['piwonia', 'Piwonie', 'Bzy', 'Konwalie', 'Irysy'], ['mak', 'Maki', 'Piwonie', 'Ostróżki', 'Róże'], ['mak', 'Maki', 'Słoneczniki', 'Hortensje', 'Lawenda'], ['dalia2', 'Dalie', 'Mieczyki', 'Cynie', 'Słoneczniki'], ['dalia2', 'Dalie', 'Astry', 'Hortensje', 'Rozchodniki'], ['dalia2', 'Dalie', 'Chryzantemy', 'Astry', 'Miechunki'], ['anemon', 'Anemony', 'Chryzantemy', 'Eustomy', 'Wrzosy'], ['anemon', 'Anemony', 'Amarylisy', 'Ciemierniki', 'Ostrokrzew']];
   const dzis = new Date(), mies = dzis.getMonth();
 
-  // nowe tło rozlewa się kołem z klikniętego miejsca, tak jak kwiaty na pierwszym ekranie
-  function rozlej(nowe, stare, kont, e) {
-    const r = kont.getBoundingClientRect(), z = e && (e.clientX || e.clientY) ? [e.clientX - r.left, e.clientY - r.top] : [r.width * .7, r.height * .5];
-    gsap.killTweensOf([nowe, stare]); gsap.set(stare, { zIndex: 0, clipPath: 'none' }); gsap.set(nowe, { zIndex: 1 });
-    if (spokojnie) { gsap.set(nowe, { clipPath: 'none' }); return; }
-    const p = Math.hypot(Math.max(z[0], r.width - z[0]), Math.max(z[1], r.height - z[1]));
-    gsap.fromTo(nowe, { clipPath: `circle(0px at ${z[0]}px ${z[1]}px)` }, { clipPath: `circle(${p}px at ${z[0]}px ${z[1]}px)`, duration: .75, ease: 'power2.inOut', onComplete: () => gsap.set(nowe, { clipPath: 'none' }) });
-  }
-
   // ---------- wybór bukietu ----------
-  const lista = Object.keys(B).filter(k => !B[k].tylko), stan = { b: '', o: '', max: 250 }; let tla = $$('.tla i');
+  const lista = Object.keys(B).filter(k => !B[k].tylko), stan = { b: '', o: '', max: 300 };
   $('#okazje').innerHTML = OKAZJE.map(([k, n]) => `<button type="button" role="radio" data-o="${k}">${n.replace(/ (?=\S+$)/, nb)}</button>`).join('');
-  $('#probki').innerHTML = lista.map(k => `<button type="button" data-b="${k}" aria-label="${B[k].n}, ${zl(B[k].c)}" style="--k:${B[k].tlo}"></button>`).join('');
+  $('#probki').innerHTML = lista.map(k => `<button type="button" data-b="${k}" aria-label="${B[k].n}, ${zl(B[k].c)}" style="--a:${B[k].a}"><img src="img/${B[k].img}.webp" alt="" width="${B[k].w}" height="${B[k].h || 1500}"></button>`).join('');
   const pasuje = k => (!stan.o || B[k].o.includes(stan.o)) && B[k].c <= stan.max;
   function pokaz(k, e) {
     const b = B[k], w = $('.wybor'), img = $('#b-img'), zmiana = stan.b && stan.b !== k; stan.b = k;
@@ -37,14 +28,11 @@
     $('#b-nazwa').textContent = b.n; $('#b-opis').textContent = b.d.replace(/ (i|a|z|w|o|na|do|po|to|co|że) /gi, ` $1${nb}`); $('#b-cena').textContent = zl(b.c); $('#b-zam').dataset.zam = k;
     $$('#probki button').forEach(p => { p.toggleAttribute('aria-current', p.dataset.b === k); p.classList.toggle('nie', !pasuje(p.dataset.b)); });
     $$('#okazje button').forEach(p => p.setAttribute('aria-checked', p.dataset.o === stan.o)); $('#kwota').textContent = zl(stan.max);
-    w.style.setProperty('--t', b.t); w.style.setProperty('--na', b.tlo);
-    const wstaw = () => { img.src = `img/${b.img}.webp`; img.width = b.w; img.height = b.h || 1500; img.alt = b.alt; img.classList.toggle('szer', b.img === 'piwonia'); };
-    if (!zmiana) { if (!w.dataset.gotowe) { tla[1].style.background = b.tlo; w.dataset.gotowe = 1; wstaw(); } return; }
-    const [stare, nowe] = [tla[1], tla[0]]; nowe.style.background = b.tlo; rozlej(nowe, stare, w, e); tla = [stare, nowe];
-    gsap.killTweensOf([img, '#b-nazwa']);
-    if (spokojnie) return wstaw();
-    gsap.timeline().to(img, { y: -innerHeight * .9, rotation: -14, duration: .32, ease: 'power2.in' }).add(wstaw).fromTo(img, { y: innerHeight * .9, rotation: 18 }, { y: 0, rotation: 0, duration: .85, ease: 'back.out(1.15)' }, '+=.03');
-    gsap.fromTo('#b-nazwa', { yPercent: 40, clipPath: 'inset(0 0 100% 0)' }, { yPercent: 0, clipPath: 'inset(-10% -10% -20% -10%)', duration: .6, delay: .22, ease: 'expo.out', clearProps: 'clipPath' });
+    w.style.setProperty('--t', b.t); if (stan.b && (zmiana || !w.dataset.ok)) odcien('wybor', b.a, b.b, !zmiana); w.dataset.ok = 1;
+    const wstaw = () => { img.src = `img/${b.img}.webp`; img.width = b.w; img.height = b.h || 1500; img.alt = b.alt; };
+    if (!zmiana || spokojnie) return wstaw();
+    gsap.killTweensOf([img, '.wynik > *']); gsap.timeline().to(img, { autoAlpha: 0, scale: .94, y: -26, duration: .28, ease: 'sine.in' }).add(wstaw).add(() => img.decode().catch(() => {})).fromTo(img, { autoAlpha: 0, scale: .9, y: 44, rotation: 3 }, { autoAlpha: 1, scale: 1, y: 0, rotation: 0, duration: 1, ease: 'power3.out' }, '+=.04');
+    gsap.fromTo('.wynik > *', { y: 22, opacity: .2 }, { y: 0, opacity: 1, duration: .7, stagger: .05, ease: 'power3.out' });
   }
   const dobierz = e => { const d = lista.filter(pasuje); pokaz(pasuje(stan.b) ? stan.b : d[0] || lista.filter(k => !stan.o || B[k].o.includes(stan.o)).sort((a, b) => B[a].c - B[b].c)[0], e); };
   $('#okazje').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { stan.o = b.dataset.o; dobierz(e); } });
@@ -54,17 +42,18 @@
   pokaz('slonce'); lista.forEach(k => { const w = () => { new Image().src = `img/${B[k].img}.webp`; }; 'requestIdleCallback' in window ? requestIdleCallback(w, { timeout: 5000 }) : setTimeout(w, 2500); });
 
   // ---------- sezon ----------
-  let foty = $$('.fota img'), ktory = -1; const OP = { tulipan: '58%', piwonia: '48%', mak: '88%', dalia2: '46%', anemon: '50%' };
+  let foty = $$('.s-kwiat img'), ktory = -1;
+  const F = { tulipan: ['k-tulipan', '#ffdf7d', '#ffd9c9', '#6e1a08'], piwonia: ['k-piwonia', '#ffb4c5', '#ffe9dc', '#6b1236'], mak: ['k-mak', '#ffb59e', '#ffe6e9', '#6d120e'], dalia2: ['k-dalia', '#ffc09f', '#ffe3ee', '#6b1f2c'], anemon: ['k-anemon', '#b9beff', '#e9e2ff', '#211e73'] };
   $('#miesiace').innerHTML = M.map((m, i) => `<button type="button" data-m="${i}" aria-label="${WM[i]}">${m}</button>`).join('');
-  function sezon(i, e) {
-    if (i === ktory) return; const [f, ...kw] = S[i], src = f === 'anemon' ? 'img/anemon.webp' : `img/m-${f}.webp`, inne = ktory < 0 || S[ktory][0] !== f, pierwszy = ktory < 0; ktory = i;
-    $('#sezon-t').textContent = i === mies ? 'Teraz kwitną' : WM[i] + ' kwitną'; $('#s-lista').innerHTML = kw.map(k => `<li><span>${k}</span></li>`).join('');
-    $$('#miesiace button').forEach((b, k) => b.toggleAttribute('aria-current', k === i));
-    if (!spokojnie) gsap.from('#s-lista span', { yPercent: 115, duration: .7, stagger: .07, ease: 'expo.out' });
-    if (inne) { const [st, no] = [foty[1], foty[0]], rusz = () => ktory === i && (pierwszy ? gsap.set(no, { zIndex: 1 }) : rozlej(no, st, $('.sezon'), e)); no.src = src; no.style.setProperty('--op', OP[f]); if (pierwszy) st.style.display = 'none'; else st.style.display = ''; foty = [st, no]; no.style.display = ''; no.decode().then(rusz, rusz); if (!pierwszy) gsap.set(no, { clipPath: 'circle(0px at 50% 50%)', zIndex: 1 }); }
+  function sezon(i) {
+    if (i === ktory) return; const [f, ...kw] = S[i], [img, a, b, t] = F[f], start = ktory < 0, inne = start || S[ktory][0] !== f; ktory = i;
+    $('#sezon-t').textContent = i === mies ? 'Teraz kwitną' : WM[i] + ' kwitną'; $('#s-lista').innerHTML = kw.map(k => `<li>${k}</li>`).join(''); $('.sezon').style.setProperty('--t', t);
+    $$('#miesiace button').forEach((b, k) => b.toggleAttribute('aria-current', k === i)); if (!spokojnie) gsap.from('#s-lista li', { y: 26, opacity: .15, duration: .8, stagger: .06, ease: 'power3.out' });
+    if (!inne) return; odcien('sezon', a, b, start); const [st, no] = foty = [foty[1], foty[0]]; no.src = `img/${img}.webp`; no.className = f; gsap.killTweensOf([st, no]);
+    const d = spokojnie || start ? 0 : 1; gsap.to(st, { autoAlpha: 0, scale: 1.06, duration: d * .55, ease: 'sine.inOut' }); gsap.fromTo(no, { autoAlpha: 0, scale: .88, rotation: -5 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: d * 1.15, delay: d * .12, ease: 'power3.out' });
   }
-  $('#miesiace').addEventListener('click', e => { const b = e.target.closest('button'); if (b) sezon(+b.dataset.m, e); });
-  new IntersectionObserver((w, o) => { if (w[0].isIntersecting) { sezon(mies); o.disconnect(); } }, { rootMargin: '900px' }).observe($('.sezon'));
+  $('#miesiace').addEventListener('click', e => { const b = e.target.closest('button'); if (b) sezon(+b.dataset.m); });
+  sezon(mies);
 
   // ---------- zamówienie ----------
   const DN = ['niedz.', 'pon.', 'wt.', 'śr.', 'czw.', 'pt.', 'sob.'], GODZ = ['10:00–13:00', '13:00–16:00', '16:00–19:00'], z = { b: 'slonce', d: null, g: 1 };
@@ -80,7 +69,7 @@
     $('#godz').innerHTML = GODZ.map((g, i) => `<button type="button" data-g="${i}" aria-pressed="${i === z.g}" ${godzWolna(i) ? '' : 'disabled'}>${g}</button>`).join('');
     const dow = b.c >= 200 ? 0 : 20; $('#suma').textContent = zl(b.c + dow); $('#suma-op').textContent = dow ? `Z dostawą za ${zl(20)}` : 'Dostawa gratis';
   }
-  function ustawBukiet(k) { z.b = k; const b = B[k], i = $('#z-img'), kw = { maki: 'mak-caly', anemony: 'anemon-kolo' }[k] || b.img; i.src = `img/${kw}.webp`; i.width = { maki: 1200, anemony: 1200 }[k] || b.w; i.height = { maki: 1200, anemony: 1200 }[k] || b.h || 1500; i.alt = b.alt || b.n; $('#co').value = k; if (!spokojnie) gsap.fromTo(i, { scale: .8, rotation: -8 }, { scale: 1, rotation: 0, duration: .7, ease: 'back.out(1.4)' }); dni(); }
+  function ustawBukiet(k) { z.b = k; const b = B[k], i = $('#z-img'), kw = { maki: 'k-mak', anemony: 'k-anemon' }[k] || b.img; i.src = `img/${kw}.webp`; i.width = { maki: 1600, anemony: 1700 }[k] || b.w; i.height = { maki: 1507, anemony: 1471 }[k] || b.h || 1500; i.alt = b.alt || b.n; $('#co').value = k; if (!spokojnie) gsap.fromTo(i, { scale: .92, opacity: .2 }, { scale: 1, opacity: 1, duration: .8, ease: 'power3.out' }); dni(); }
   const bilecik = () => { const t = $('#tresc').value; $('#z-tresc').textContent = t || 'Tu pojawi się Twój tekst'; $('#z-tresc').classList.toggle('dlugi', t.length > 75 || t.split('\n').length > 3); $('#z-podpis').textContent = $('#podpis').value; $('#ile').textContent = `${t.length}/140`; };
   $('#co').addEventListener('change', e => ustawBukiet(e.target.value));
   $('#dni').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const v = b.dataset.d; z.d = new Date(+v); dni(); $(`[data-d="${v}"]`).focus({ preventScroll: true }); } });

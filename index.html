@@ -3,79 +3,52 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pąk, kwiaciarnia z dostawą</title>
-<meta name="description" content="Bukiety w pełnym kolorze. Układamy rano, dowozimy po południu.">
-<meta name="theme-color" content="#d42412">
-<link rel="canonical" href="https://borkowskiprzemo098.github.io/pak-kwiaciarnia/"><meta property="og:type" content="website"><meta property="og:url" content="https://borkowskiprzemo098.github.io/pak-kwiaciarnia/"><meta property="og:title" content="Pąk, kwiaciarnia z dostawą"><meta property="og:description" content="Bukiety w pełnym kolorze. Układamy rano, dowozimy po południu."><meta property="og:image" content="https://borkowskiprzemo098.github.io/pak-kwiaciarnia/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Świeże bukiety z dostawą w Warszawie. Rano ułożone, po południu u Ciebie.">
+<meta name="theme-color" content="#ffe3e8">
+<link rel="canonical" href="https://borkowskiprzemo098.github.io/pak-kwiaciarnia/"><meta property="og:type" content="website"><meta property="og:url" content="https://borkowskiprzemo098.github.io/pak-kwiaciarnia/"><meta property="og:title" content="Pąk, kwiaciarnia z dostawą"><meta property="og:description" content="Świeże bukiety z dostawą w Warszawie. Rano ułożone, po południu u Ciebie."><meta property="og:image" content="https://borkowskiprzemo098.github.io/pak-kwiaciarnia/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="styl.css">
 </head>
-<body data-kwiat="piwonia">
+<body data-t="piwonia">
+<div class="niebo" id="niebo" aria-hidden="true"></div>
 <header class="gora">
   <a class="znak" href="#kwiaty" data-idz="0" aria-label="Pąk, początek strony">Pąk</a>
-  <nav aria-label="Główne">
-    <a href="#bukiety">Bukiety</a>
-    <a class="szer" href="#sezon">W&nbsp;sezonie</a>
-    <a href="slub.html">Śluby</a>
-    <a class="cta" href="#zamow">Zamów</a>
-  </nav>
+  <nav aria-label="Główne"><a href="#bukiety">Bukiety</a><a class="ukryj" href="#sezon">W&nbsp;sezonie</a><a href="slub.html">Śluby</a><a class="cta" href="#zamow">Zamów</a></nav>
 </header>
 <main>
-<section class="droga" id="kwiaty">
+<section class="droga" id="kwiaty" aria-label="Kwiaty">
   <div class="scena">
-    <article class="plan piwonia">
-      <div class="kwiat"><div class="kolysz"><picture><source media="(max-width:760px),(max-aspect-ratio:4/5)" srcset="img/piwonia-m.webp"><img src="img/piwonia.webp" width="1900" height="1556" alt="Różowa piwonia w pełnym rozkwicie" fetchpriority="high"></picture></div></div>
-      <div class="tekst">
-        <h1><span class="w"><span>Bukiety</span></span> <span class="w"><span>w&nbsp;pełnym</span></span> <span class="w"><span>kolorze</span></span></h1>
-        <p class="opis">Układamy je rano, a&nbsp;po południu są już u&nbsp;Ciebie albo u&nbsp;kogoś, komu chcesz zrobić przyjemność.</p>
-        <a class="cena" href="#zamow" data-zam="piwonie"><b>Piwonie, 15&nbsp;sztuk</b><span>189&nbsp;zł</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-      </div>
+    <canvas id="zywe" aria-hidden="true"></canvas>
+    <article class="plan piwonia" data-kw="piwonia">
+      <div class="kwiat"><img src="img/k-piwonia.webp" width="1700" height="1396" alt="Różowa piwonia w pełnym rozkwicie" fetchpriority="high"></div>
+      <div class="tekst"><h1><span>Rano ułożone,</span> <span>po&nbsp;południu u&nbsp;Ciebie</span></h1><p>Bukiety z&nbsp;dostawą w&nbsp;Warszawie. Wybierz kwiaty i&nbsp;dopisz kilka słów na bileciku.</p><a class="guzik" href="#zamow" data-zam="piwonie"><b>Piwonie, 15&nbsp;sztuk</b><span>189&nbsp;zł</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
     </article>
-    <div class="farba"></div>
-    <article class="plan mak">
-      <div class="kwiat"><div class="kolysz"><picture><source media="(max-width:760px),(max-aspect-ratio:4/5)" srcset="img/mak-m.webp"><img src="img/mak.webp" width="1900" height="1727" alt="Czerwony mak z granatowymi pręcikami"></picture></div></div>
-      <div class="tekst">
-        <h2><span class="w"><span>Mak widać</span></span> <span class="w"><span>z&nbsp;drugiego</span></span> <span class="w"><span>pokoju</span></span></h2>
-        <p class="opis">Płatki cienkie jak bibuła i&nbsp;czerwień, przy której reszta stołu może zostać pusta.</p>
-        <a class="cena" href="#zamow" data-zam="maki"><b>Maki, 20&nbsp;sztuk</b><span>149&nbsp;zł</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-      </div>
+    <article class="plan mak" data-kw="mak">
+      <div class="kwiat"><img src="img/k-mak.webp" width="1600" height="1507" alt="Czerwony mak z granatowymi pręcikami"></div>
+      <div class="tekst"><h2><span>Mak widać</span> <span>z&nbsp;drugiego pokoju</span></h2><p>Płatki cienkie jak bibuła i&nbsp;czerwień, przy której reszta stołu może zostać pusta.</p><a class="guzik" href="#zamow" data-zam="maki"><b>Maki, 20&nbsp;sztuk</b><span>149&nbsp;zł</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
     </article>
-    <article class="plan anemon">
-      <picture><source media="(max-width:760px),(max-aspect-ratio:4/5)" srcset="img/anemon-m.webp"><img class="pelne" src="img/anemon.webp" width="2600" height="1950" alt="Niebieski anemon z bliska"></picture>
-      <div class="tekst">
-        <h2><span class="w"><span>Anemon</span></span> <span class="w"><span>otwiera się</span></span> <span class="w"><span>na słońcu</span></span></h2>
-        <p class="opis">Postaw go przy oknie. Na noc stuli płatki, a&nbsp;rano rozłoży je od nowa.</p>
-        <a class="cena" href="#zamow" data-zam="anemony"><b>Anemony, 25&nbsp;sztuk</b><span>169&nbsp;zł</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-      </div>
+    <article class="plan anemon" data-kw="anemon">
+      <div class="kwiat"><img src="img/k-anemon.webp" width="1700" height="1471" alt="Niebieski anemon z bliska"></div>
+      <div class="tekst"><h2><span>Anemon otwiera</span> <span>się na&nbsp;słońcu</span></h2><p>Postaw go przy oknie. Na noc stuli płatki, a&nbsp;rano rozłoży je od&nbsp;nowa.</p><a class="guzik" href="#zamow" data-zam="anemony"><b>Anemony, 25&nbsp;sztuk</b><span>169&nbsp;zł</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
     </article>
-    <div class="kropki" role="group" aria-label="Wybierz kwiat">
-      <button data-idz="0" aria-current="true" style="--k:#ff8fa8">Piwonia</button><button data-idz="1" style="--k:#e3140c">Mak</button><button data-idz="2" style="--k:#3a38ff">Anemon</button>
-    </div>
+    <div class="kropki" role="group" aria-label="Wybierz kwiat"><button data-idz="0" aria-current="true" style="--k:#ff9db3" aria-label="Piwonia"></button><button data-idz="1" style="--k:#f4583f" aria-label="Mak"></button><button data-idz="2" style="--k:#7b7cf0" aria-label="Anemon"></button></div>
   </div>
 </section>
 
 <section class="wybor" id="bukiety" aria-labelledby="wybor-t">
-  <div class="tla" aria-hidden="true"><i></i><i></i></div>
-  <div class="bukiet"><img id="b-img" src="img/b-slonce.webp" width="1241" height="1500" alt="" loading="lazy"></div>
+  <div class="bukiet"><img id="b-img" src="img/b-slonce.webp" width="1302" height="1500" alt=""></div>
   <div class="panel">
     <h2 id="wybor-t">Dla kogo ten bukiet?</h2>
     <div class="okazje" role="radiogroup" aria-labelledby="wybor-t" id="okazje"></div>
-    <label class="budzet"><span>Do <b id="kwota">250&nbsp;zł</b></span><input type="range" id="budzet" min="100" max="300" step="10" value="250" aria-label="Najwyższa cena bukietu"></label>
-    <div class="wynik" aria-live="polite">
-      <h3 id="b-nazwa">Słońce</h3>
-      <p id="b-opis"></p>
-      <p id="b-uwaga" class="uwaga"></p>
-    </div>
-    <a class="cena" href="#zamow" id="b-zam"><b>Zamów</b><span id="b-cena"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <label class="budzet"><span>Do <b id="kwota"></b></span><input type="range" id="budzet" min="100" max="300" step="10" value="300" aria-label="Najwyższa cena bukietu"></label>
+    <div class="wynik" aria-live="polite"><h3 id="b-nazwa"></h3><p id="b-opis"></p><p id="b-uwaga" class="uwaga"></p></div>
+    <a class="guzik" href="#zamow" id="b-zam"><b>Zamów ten bukiet</b><span id="b-cena"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <div class="probki" id="probki" role="group" aria-label="Wszystkie bukiety"></div>
   </div>
-  <div class="probki" id="probki" role="group" aria-label="Wszystkie bukiety"></div>
 </section>
 
 <section class="sezon" id="sezon" aria-labelledby="sezon-t">
-  <div class="fota" aria-hidden="true"><img alt=""><img alt=""></div>
-  <div class="s-tekst" aria-live="polite">
-    <h2 id="sezon-t"></h2>
-    <ul id="s-lista"></ul>
-    <p>Te kwiaty mamy prosto od ogrodników. Resztę sprowadzamy, więc trzeba na nią poczekać trzy&nbsp;dni.</p>
-  </div>
+  <div class="s-kwiat" aria-hidden="true"><img alt=""><img alt=""></div>
+  <div class="s-tekst" aria-live="polite"><h2 id="sezon-t"></h2><ul id="s-lista"></ul><p>Te kwiaty mamy prosto od ogrodników. Pozostałe sprowadzamy w&nbsp;trzy&nbsp;dni.</p></div>
   <div class="miesiace" id="miesiace" role="group" aria-label="Wybierz miesiąc"></div>
 </section>
 
@@ -101,8 +74,8 @@
 </section>
 
 <section class="slub-z" aria-labelledby="slub-t">
-  <img src="img/slub2.webp" width="2400" height="1600" loading="lazy" alt="Ślubny bukiet z kremowych róż i eukaliptusa">
-  <div><h2 id="slub-t"><span class="w"><span>Na ślub</span></span> <span class="w"><span>układamy</span></span> <span class="w"><span>inaczej</span></span></h2><a class="cena" href="slub.html"><b>Zobacz kwiaty na ślub</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  <img src="img/k-slub.webp" width="1900" height="1267" loading="lazy" alt="Ślubny bukiet z kremowych róż i eukaliptusa">
+  <div><h2 id="slub-t">Na ślub układamy inaczej</h2><p>Jeden ślub w&nbsp;weekend, od bukietu po&nbsp;ostatni stół.</p><a class="guzik" href="slub.html"><b>Zobacz kwiaty na&nbsp;ślub</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
 </section>
 </main>
 <footer>
@@ -110,5 +83,5 @@
   <div class="stopka"><p>Kwiaciarnia Pąk<br>ul. Różana 12, Warszawa</p><p>Pon. do sob. <span class="nl">8:00–19:00</span><br>Dostawy od 10:00</p><p><a href="#bukiety">Bukiety</a><br><a href="slub.html">Śluby</a></p>
   <p class="demo">Strona pokazowa. Firma, adres i&nbsp;ceny są przykładowe, a&nbsp;formularze niczego nie wysyłają. Zdjęcia z&nbsp;Unsplash: @sandym10, @ireneortiz333, @arozwadowska, @ratlady, @96flp, @isaacquesada, @nataliekinnear, @celle_a_belle, @robinbaral, @tengyart.</p></div>
 </footer>
-<script src="lib/gsap.min.js"></script><script src="lib/ScrollTrigger.min.js"></script><script src="app.js"></script><script src="sklep.js"></script>
+<script src="lib/gsap.min.js"></script><script src="lib/ScrollTrigger.min.js"></script><script src="kwiaty.js"></script><script src="app.js"></script><script src="sklep.js"></script><script src="rozgrzewka.js"></script>
 </body></html>
